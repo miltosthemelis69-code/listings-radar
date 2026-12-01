@@ -62,9 +62,9 @@ jobs:
         run: |
           if git fetch --depth=1 origin data; then
             git show FETCH_HEAD:listings.json > data/listings.json
-            age=$(( $(date +%s) - $(git log -1 --format=%ct FETCH_HEAD) ))
-            echo "last run finished $((age / 60)) minutes ago"
-            if [ "$age" -lt 2400 ] && [ "${{ inputs.force }}" != "true" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+            age=$(python3 -m scripts.scan_age)   # not the branch's age: the owner's computer saves there too
+            echo "GitHub's agencies were last scanned $age minutes ago"
+            if [ "$age" -lt 40 ] && [ "${{ inputs.force }}" != "true" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
           else echo "no data branch yet: starting from the copy in the repo"; fi
 
       - if: steps.last.outputs.skip != 'true'
