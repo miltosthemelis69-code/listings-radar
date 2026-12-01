@@ -37,9 +37,11 @@ for new listings matching your saved searches. Runs entirely on free tiers.
   `floor`: -1 basement, 0 ground, 0.5 mezzanine, 1, 2, …; `elevator`: true / false / null (not stated).
   Saved searches can use `min_floor`, `max_floor` and `"elevator": true` (or `"required"`: only listings that say they have one)
 - `scraper/dedupe.py` – the same property listed by several agencies gets one `group` id
-  (matched on city, type, size, price and place; "Κέντρο" alone doesn't count as a place). The dashboard shows one card per property with
+  (matched on city, type, size, price and place; "Κέντρο" alone doesn't count as a place; never when
+  floor, elevator or map point contradict). The dashboard shows one card per property with
   a link to every agency; alerts go out once per property, and not at all when an agency
-  adds a property another agency already listed
+  adds a property another agency already listed (unless that earlier listing matched no saved
+  search, so it never alerted)
 - Rented/sold listings that agencies keep online are skipped
 - Saved searches with a bedroom minimum still match listings whose site doesn't publish bedrooms
 - `scraper/zones.py` – marks listings outside the agency's own area (`zone`: "Προάστια",

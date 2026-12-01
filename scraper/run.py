@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 from scraper.common import KEEP_TYPES, canonical_type, has_accents, normalize, strip_admin
 from scraper.dedupe import assign_groups
 from scraper.details import enrich as enrich_details
-from scraper.notify import notify_new
+from scraper.notify import matches, notify_new
 from scraper import store
 from scraper.geo import locate
 from scraper.mailalerts import forward as forward_mail_alerts
@@ -191,7 +191,8 @@ def main():
         if l.get("group") in done:
             continue
         done.add(l.get("group"))
-        known = [m for m in members if m["uid"] not in new_uids]
+        # a listing that never matched a search (no elevator stated, …) never alerted: it doesn't count
+        known = [m for m in members if m["uid"] not in new_uids and any(matches(m, p) for p in preferences)]
         if known:
             print(f"  no alert for {l['site_name']} {l['code']}: already listed by {', '.join(m['site_name'] for m in known)}")
             continue
