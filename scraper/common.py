@@ -5,10 +5,8 @@ import unicodedata
 
 import requests
 
-USER_AGENT = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/130.0 Safari/537.36"
-)
+# the scanner's own name: hosts turn away a "Chrome" that isn't one, and it's what robots.txt rules go by
+USER_AGENT = "ListingsRadar/1.0 (personal real estate dashboard)"
 REQUEST_DELAY = 1.0  # seconds between requests to the same site
 
 _local = threading.local()  # sites are scraped in parallel threads, one session per thread
