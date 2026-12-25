@@ -87,7 +87,8 @@
     "deal": "sale",
     "max_pages": 5,
     "every_hours": 6,
-    "reread": "2026-12-26"
+    "reread": "2026-12-26",
+    "local": true
   },
   {
     "id": "gethouse",
