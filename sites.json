@@ -7,7 +7,8 @@
     "params": {
       "filter_int_to": 1
     },
-    "deal": "sale"
+    "deal": "sale",
+    "reread": "2026-12-26"
   },
   {
     "id": "oikia",
@@ -32,13 +33,15 @@
         "path": "/akinita-new/poliseis-akiniton-ioannina",
         "deal": "sale"
       }
-    ]
+    ],
+    "reread": "2026-12-26"
   },
   {
     "id": "ioanninacasa",
     "name": "Ioannina Casa",
     "adapter": "houzez",
-    "base_url": "https://ioanninacasa.gr"
+    "base_url": "https://ioanninacasa.gr",
+    "reread": "2026-12-26"
   },
   {
     "id": "polisestate",
@@ -48,7 +51,8 @@
     "params": {
       "aim": 1
     },
-    "deal": "sale"
+    "deal": "sale",
+    "reread": "2026-12-26"
   },
   {
     "id": "greekestate",
@@ -58,26 +62,32 @@
     "params": {
       "aim": 1
     },
-    "deal": "sale"
+    "deal": "sale",
+    "reread": "2026-12-26"
   },
   {
     "id": "elite",
     "name": "Elite Real Estate",
     "adapter": "wapp",
-    "base_url": "https://www.elite-realestate.gr"
+    "base_url": "https://www.elite-realestate.gr",
+    "reread": "2026-12-26"
   },
   {
     "id": "remax-premier",
     "name": "RE/MAX Premier",
     "adapter": "realstatus_v2",
-    "base_url": "https://38400.gr"
+    "base_url": "https://38400.gr",
+    "reread": "2026-12-26"
   },
   {
     "id": "vrespiti",
     "name": "VreSpiti",
     "adapter": "vrespiti",
     "base_url": "https://www.vrespiti.gr",
-    "deal": "sale"
+    "deal": "sale",
+    "max_pages": 5,
+    "every_hours": 6,
+    "reread": "2026-12-26"
   },
   {
     "id": "gethouse",
@@ -85,7 +95,8 @@
     "adapter": "gethouse",
     "base_url": "https://www.gethouse.gr",
     "list_path": "properties/sales",
-    "deal": "sale"
+    "deal": "sale",
+    "reread": "2026-12-26"
   },
   {
     "id": "house4you",
@@ -98,7 +109,8 @@
         "path": "/endiapheromai-gia/akineta-pros-polese",
         "deal": "sale"
       }
-    ]
+    ],
+    "reread": "2026-12-26"
   },
   {
     "id": "skourashome",
@@ -108,20 +120,23 @@
     "params": {
       "aim": 1
     },
-    "deal": "sale"
+    "deal": "sale",
+    "reread": "2026-12-26"
   },
   {
     "id": "gartzonikas",
     "name": "Gartzonikas Home",
     "adapter": "houzez",
-    "base_url": "https://www.gartzonikashome.gr"
+    "base_url": "https://www.gartzonikashome.gr",
+    "reread": "2026-12-26"
   },
   {
     "id": "georgiou",
     "name": "Γεωργίου Μεσιτικό",
     "adapter": "houzez",
     "base_url": "https://mesitikogeorgiou.gr",
-    "local": true
+    "local": true,
+    "reread": "2026-12-26"
   },
   {
     "id": "domus",
@@ -129,7 +144,8 @@
     "adapter": "estateplus",
     "base_url": "https://domus-estate.gr",
     "deal": "sale",
-    "local": true
+    "local": true,
+    "reread": "2026-12-26"
   },
   {
     "id": "tsimogiannis",
@@ -137,19 +153,22 @@
     "adapter": "estateplus",
     "base_url": "https://foititikaspitia.eu",
     "deal": "sale",
-    "local": true
+    "local": true,
+    "reread": "2026-12-26"
   },
   {
     "id": "housecity",
     "name": "HouseCity",
     "adapter": "myhome",
-    "base_url": "https://housecity.gr"
+    "base_url": "https://housecity.gr",
+    "reread": "2026-12-26"
   },
   {
     "id": "realhouses",
     "name": "RealHouses",
     "adapter": "orbit",
-    "base_url": "https://realhouses.gr"
+    "base_url": "https://realhouses.gr",
+    "reread": "2026-12-26"
   },
   {
     "id": "lysis",
@@ -157,7 +176,8 @@
     "adapter": "estateplus",
     "base_url": "https://lysismesitiki.gr",
     "deal": "sale",
-    "local": true
+    "local": true,
+    "reread": "2026-12-26"
   },
   {
     "id": "remax-direct",
@@ -167,7 +187,8 @@
     "params": {
       "aim": 1
     },
-    "deal": "sale"
+    "deal": "sale",
+    "reread": "2026-12-26"
   },
   {
     "id": "citiestate",
@@ -177,13 +198,26 @@
     "params": {
       "aim": 1
     },
-    "deal": "sale"
+    "deal": "sale",
+    "reread": "2026-12-26"
   },
   {
     "id": "epirusproperty",
     "name": "Epirus Property",
     "adapter": "houzez",
-    "base_url": "https://epirusproperty.gr"
+    "base_url": "https://epirusproperty.gr",
+    "reread": "2026-12-26"
+  },
+  {
+    "id": "yourkey",
+    "name": "Your Key",
+    "base_url": "https://www.yourkey.gr",
+    "adapter": "eagents",
+    "params": {
+      "aim": 1
+    },
+    "deal": "sale",
+    "reread": "2026-12-26"
   },
   {
     "id": "thess-abitazione",
@@ -839,35 +873,40 @@
     "name": "Liaggas Real Estate",
     "adapter": "spitogatos_sites",
     "base_url": "https://www.liaggas-realestate.gr",
-    "region": "Θεσσαλονίκη"
+    "region": "Θεσσαλονίκη",
+    "local": true
   },
   {
     "id": "thess-newhomes",
     "name": "Newhomes",
     "adapter": "spitogatos_sites",
     "base_url": "https://newhomesrealestate.gr",
-    "region": "Θεσσαλονίκη"
+    "region": "Θεσσαλονίκη",
+    "local": true
   },
   {
     "id": "thess-poliestate",
     "name": "POLI ESTATE",
     "adapter": "spitogatos_sites",
     "base_url": "https://poliestate.gr",
-    "region": "Θεσσαλονίκη"
+    "region": "Θεσσαλονίκη",
+    "local": true
   },
   {
     "id": "thess-viestate",
     "name": "Vi.Estate",
     "adapter": "spitogatos_sites",
     "base_url": "https://www.viestate.gr",
-    "region": "Θεσσαλονίκη"
+    "region": "Θεσσαλονίκη",
+    "local": true
   },
   {
     "id": "thess-iordanou",
     "name": "ΙΟΡΔΑΝΟΥ ΜΕΣΙΤΙΚΟ",
     "adapter": "spitogatos_sites",
     "base_url": "https://www.natiordanou.gr",
-    "region": "Θεσσαλονίκη"
+    "region": "Θεσσαλονίκη",
+    "local": true
   },
   {
     "id": "thess-arcus",
@@ -1057,11 +1096,14 @@
   {
     "id": "thess-tzemis",
     "name": "Tzemis Real Estate",
-    "adapter": "wpresidence",
+    "adapter": "tzemis",
     "base_url": "https://www.tzemis.gr",
-    "list_path": "action/sales/",
     "deal": "sale",
-    "region": "Θεσσαλονίκη"
+    "region": "Θεσσαλονίκη",
+    "full_scan_hours": 20,
+    "reimport": "2026-12-26",
+    "local": true,
+    "every_hours": 6
   },
   {
     "id": "thess-gaiarealty",
@@ -1093,7 +1135,8 @@
     "bedrooms_taxonomy": "ipnodomatia",
     "city": "Θεσσαλονίκη",
     "deal": "sale",
-    "region": "Θεσσαλονίκη"
+    "region": "Θεσσαλονίκη",
+    "reread": "2026-12-26"
   },
   {
     "id": "thess-gmas",
@@ -1266,5 +1309,237 @@
     ],
     "deal": "sale",
     "region": "Θεσσαλονίκη"
+  },
+  {
+    "id": "thess-remaxexcellence",
+    "name": "RE/MAX Excellence",
+    "base_url": "https://www.remaxexcellence.gr",
+    "adapter": "eagents",
+    "params": {
+      "aim": 1
+    },
+    "deal": "sale",
+    "region": "Θεσσαλονίκη"
+  },
+  {
+    "id": "thess-realestateplus",
+    "name": "Plus Real Estate",
+    "base_url": "https://realestateplus.gr",
+    "adapter": "estateplus",
+    "deal": "sale",
+    "region": "Θεσσαλονίκη",
+    "local": true
+  },
+  {
+    "id": "thess-thelokatoikia",
+    "name": "Thelo Katoikia",
+    "base_url": "https://thelokatoikia.gr",
+    "adapter": "houzez",
+    "region": "Θεσσαλονίκη"
+  },
+  {
+    "id": "thess-remaxurban",
+    "name": "RE/MAX Urban",
+    "adapter": "eagents",
+    "base_url": "https://www.remaxurban.gr",
+    "params": {
+      "aim": 1
+    },
+    "deal": "sale",
+    "region": "Θεσσαλονίκη"
+  },
+  {
+    "id": "thess-kazaproperties",
+    "name": "KA.ZA. Properties",
+    "base_url": "https://kazaproperties.gr",
+    "adapter": "estateplus",
+    "deal": "sale",
+    "region": "Θεσσαλονίκη",
+    "local": true
+  },
+  {
+    "id": "thess-metodexi",
+    "name": "MeToDexi",
+    "base_url": "https://www.metodexi.gr",
+    "adapter": "estateplus",
+    "deal": "sale",
+    "region": "Θεσσαλονίκη",
+    "local": true
+  },
+  {
+    "id": "thess-lymperopoulos",
+    "name": "Λυμπερόπουλος",
+    "base_url": "https://lymperopoulos.gr",
+    "adapter": "estateplus",
+    "deal": "sale",
+    "region": "Θεσσαλονίκη",
+    "local": true
+  },
+  {
+    "id": "thess-yourlocus",
+    "name": "YourLocus",
+    "base_url": "https://yourlocus.gr",
+    "adapter": "estateplus",
+    "deal": "sale",
+    "region": "Θεσσαλονίκη",
+    "local": true
+  },
+  {
+    "id": "thess-imaginelife",
+    "name": "Imaginelife",
+    "base_url": "https://imaginelife.gr",
+    "adapter": "estateplus",
+    "deal": "sale",
+    "region": "Θεσσαλονίκη",
+    "local": true
+  },
+  {
+    "id": "thess-topsisrealestate",
+    "name": "ΤΟΨΗΣ ΑΚΙΝΗΤΑ",
+    "base_url": "https://topsisrealestate.gr",
+    "adapter": "houzez",
+    "region": "Θεσσαλονίκη"
+  },
+  {
+    "id": "thess-makler",
+    "name": "Makler",
+    "base_url": "https://makler.gr",
+    "adapter": "houzez",
+    "region": "Θεσσαλονίκη"
+  },
+  {
+    "id": "thess-unlockrealestate",
+    "name": "UNLOCK Real Estate",
+    "base_url": "https://unlockrealestate.gr",
+    "adapter": "estateplus",
+    "deal": "sale",
+    "region": "Θεσσαλονίκη",
+    "local": true
+  },
+  {
+    "id": "thess-neapoliteia",
+    "name": "Νέα Πολιτεία",
+    "base_url": "https://neapoliteia.gr",
+    "adapter": "estateplus",
+    "deal": "sale",
+    "region": "Θεσσαλονίκη",
+    "local": true
+  },
+  {
+    "id": "thess-estiahome",
+    "name": "Κτηματομεσιτική Εστία",
+    "base_url": "https://estiahome.gr",
+    "adapter": "estateplus",
+    "deal": "sale",
+    "region": "Θεσσαλονίκη",
+    "local": true
+  },
+  {
+    "id": "thess-gaiaproperties",
+    "name": "Gaia Properties",
+    "base_url": "https://gaiaproperties.gr",
+    "adapter": "estateplus",
+    "deal": "sale",
+    "region": "Θεσσαλονίκη",
+    "local": true
+  },
+  {
+    "id": "thess-anyhome",
+    "name": "Anyhome",
+    "base_url": "https://anyhome.gr",
+    "adapter": "estateplus",
+    "deal": "sale",
+    "region": "Θεσσαλονίκη",
+    "local": true
+  },
+  {
+    "id": "thess-diamondgroup5",
+    "name": "DiamondGroup Real Estate",
+    "adapter": "ihomecrm",
+    "base_url": "https://diamondgroup5.com",
+    "region": "Θεσσαλονίκη"
+  },
+  {
+    "id": "thess-hellaspm",
+    "name": "HellasPM",
+    "adapter": "ihomecrm",
+    "base_url": "https://realestate.hellaspm.gr",
+    "region": "Θεσσαλονίκη"
+  },
+  {
+    "id": "thess-go4deal",
+    "name": "Go4Deal",
+    "adapter": "estateprime",
+    "base_url": "https://go4deal.gr",
+    "region": "Θεσσαλονίκη"
+  },
+  {
+    "id": "thess-refinedproperties",
+    "name": "Refined Properties",
+    "adapter": "estateprime",
+    "base_url": "https://refinedproperties.gr",
+    "region": "Θεσσαλονίκη"
+  },
+  {
+    "id": "thess-politia",
+    "name": "Politia Properties",
+    "adapter": "abroker",
+    "base_url": "https://politia.gr",
+    "region": "Θεσσαλονίκη"
+  },
+  {
+    "id": "thess-interakinita",
+    "name": "Interakinita",
+    "adapter": "abroker",
+    "base_url": "https://interakinita.gr",
+    "region": "Θεσσαλονίκη"
+  },
+  {
+    "id": "thess-karanastasisrealestate",
+    "name": "Karanastasis Real Estate",
+    "adapter": "spitogatos_sites",
+    "base_url": "https://karanastasisrealestate.gr",
+    "categories": [
+      "residential",
+      "commercial"
+    ],
+    "region": "Θεσσαλονίκη",
+    "local": true
+  },
+  {
+    "id": "thess-everproperty",
+    "name": "E.ver Property",
+    "adapter": "spitogatos_sites",
+    "base_url": "https://everproperty.gr",
+    "categories": [
+      "residential",
+      "commercial"
+    ],
+    "region": "Θεσσαλονίκη",
+    "local": true
+  },
+  {
+    "id": "thess-liourtas-akinita",
+    "name": "Κτηματομεσιτική Λιούρτα",
+    "adapter": "spitogatos_sites",
+    "base_url": "https://www.liourtas-akinita.gr",
+    "categories": [
+      "residential",
+      "commercial"
+    ],
+    "region": "Θεσσαλονίκη",
+    "local": true
+  },
+  {
+    "id": "thess-gavriilidisrealestate",
+    "name": "Gavriilidis RealEstate",
+    "adapter": "spitogatos_sites",
+    "base_url": "https://gavriilidisrealestate.gr",
+    "categories": [
+      "residential",
+      "commercial"
+    ],
+    "region": "Θεσσαλονίκη",
+    "local": true
   }
 ]

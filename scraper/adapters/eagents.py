@@ -21,7 +21,8 @@ LINK = re.compile(r"properties/(\d+)")
 PRICE = re.compile(r"(\d{1,3}(?:\.\d{3})+|\d{3,})\s*(?:,\d+)?\s*€|€\s*(\d{1,3}(?:\.\d{3})+|\d{3,})")  # "170.000 €" or "€170.000"
 SQM = re.compile(r"(\d[\d.,]*)\s*(?:m\s*(?:²|2)\b|τ\.\s?μ\.?|τμ\b)")
 # where each design puts the place name, most specific first
-PLACE_SELECTORS = ["h3.title-sin_item span", "h6.list-title span", ".pxp-results-card-1-details-title > span:first-child",
+PLACE_SELECTORS = [".list-tag.mb10 span.white",  # remaxurban.gr: "Κέντρο, " "Θέρμη"
+                   "h3.title-sin_item span", "h6.list-title span", ".pxp-results-card-1-details-title > span:first-child",
                    ".geodir-category-content h3:not(.title-sin_item) span"]
 
 

@@ -60,6 +60,9 @@ for new listings matching your saved searches. Runs entirely on free tiers.
   mark the neighbourhood, not the building. `scripts/geocode_backlog.py` looks up everything at once
 - `"reread": "2026-12-26"` on an agency in sites.json: set it after improving how its pages are read;
   its listings with no floor or elevator from before that day are read once more
+- `"every_hours": 6` reads a site only that often and `"max_pages": 5` (vrespiti) only its last edited
+  listings: for sites that turn away frequent visitors. `scripts/reach.py` (Actions → reach) shows
+  which sites answer GitHub's servers; the others are marked `"local"`
 - Agencies marked `"local": true` in sites.json answer 503 to GitHub's servers but serve a home
   connection. GitHub's run skips them; `scripts/local_scan.sh` scans only them from the owner's
   computer (hourly through launchd, from its own clone in `~/.listings-radar/repo`) and saves to
@@ -92,7 +95,7 @@ Run locally:
 Alerts: set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` (env vars locally, repo secrets on GitHub).
 Without them, matching alerts are printed to the console instead. A site's first scrape never alerts.
 
-Not supported:
+Not supported (see also `THESSALONIKI_AGENCIES.md` and `AGENCIES_2026-12.md`):
 - Imperva bot protection blocks automated access: estateland.gr, e-mesitiki.gr,
   nexthome.gr, ktimatomesitikiioanninon.gr, rebs.gr, anyland.gr, mesitikaioan.gr,
   easystate.gr, spiti24.gr (aggregator, part of Spitogatos)

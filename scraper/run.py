@@ -33,8 +33,9 @@ def load_json(path, default):
 def standardize(item):
     """Same names across agencies: one list of property types, no 'Δήμος …' prefixes."""
     item["type"] = canonical_type(item.get("type"), item.get("title"), item.get("description"))
-    item["city"] = strip_admin(item.get("city") or "")
-    item["area"] = ", ".join(strip_admin(p) for p in (item.get("area") or "").split(",") if p.strip())
+    # ": Νεάπολη" (estateplus) -> "Νεάπολη"
+    item["city"] = strip_admin((item.get("city") or "").strip(" :/"))
+    item["area"] = ", ".join(strip_admin(p.strip(" :/")) for p in (item.get("area") or "").split(",") if p.strip(" :/"))
 
 
 def collect(site, known_ids):
@@ -93,6 +94,12 @@ def main():
     # some agencies' hosts answer 503 to GitHub's servers but serve a home connection: those are
     # marked "local" and scanned from the owner's computer (scripts/local_scan.sh), the rest on GitHub
     sites = [s for s in sites if bool(s.get("local")) == args.local or args.only]
+
+    side_sites = sites
+    # sites that turn away frequent visitors are only read every `every_hours`
+    age = lambda s: (datetime.fromisoformat(now) - datetime.fromisoformat(db["sites"][s["id"]]["last_success"])).total_seconds() / 3600
+    sites = [s for s in sites if args.only or args.full or not s.get("every_hours")
+             or not db["sites"][s["id"]].get("last_success") or age(s) >= s["every_hours"]]
 
     # slow sites: only read the newest pages, with a full scan every `full_scan_hours`
     known = {}
@@ -215,7 +222,7 @@ def main():
         # Spitogatos / xe.gr alert emails cover the agencies we can't scan
         print(f"portal email alerts sent: {forward_mail_alerts(db, preferences)}")
         if not args.only:
-            fresh, over = health.check(db, sites, all_sites, "local" if args.local else "github", now)
+            fresh, over = health.check(db, side_sites, all_sites, "local" if args.local else "github", now)
             print(f"scanner check: {len(fresh)} new problems, {len(over)} solved")
             if fresh or over:
                 send_telegram(health.message(fresh, over))

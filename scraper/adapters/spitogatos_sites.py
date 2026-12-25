@@ -87,14 +87,18 @@ def parse_template7(card, base_url):
 def parse_template1(card, base_url):
     link = card.select_one(".listing-item-details a[href*='/akinito/']") or card.select_one("a[href*='/akinito/']")
     href = link["href"]
-    h4 = card.select_one("h4")
+    h4 = card.select_one("h4, h3")
     title = clean(h4.get_text()) if h4 else ""
     ptype, deal_text, place = _split_title(title)
     m = re.match(r"(.*?)\s*\(([^)]*)\)\s*$", place)
     city, area, location = _place(m.group(1), m.group(2)) if m else _place("", place)
     b = card.select_one(".listing-item-details b")
     sqm_el = b.select_one(".pull-right") if b else None
-    price_text = clean(b.get_text()).replace(clean(sqm_el.get_text()), "") if b and sqm_el else (b.get_text() if b else "")
+    if sqm_el and "€" in sqm_el.get_text():  # karanastasis: price on the right, size in the list below
+        price_text = clean(sqm_el.get_text())
+        sqm_el = next((li for li in card.select(".listing-item-details li") if re.match(r"^[\d.,]+ τ\.μ\.$", clean(li.get_text()))), None)
+    else:
+        price_text = clean(b.get_text()).replace(clean(sqm_el.get_text()), "") if b and sqm_el else (b.get_text() if b else "")
     beds = None
     for li in card.select(".listing-item-details li"):
         t = clean(li.get_text())

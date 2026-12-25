@@ -4,6 +4,7 @@ Sales are listed at /search?purpose=1&p=N, 10 .divlink.rec cards per page, newes
 edited first. Each card links to pdetails?id=<code>, e.g. "Κ-24067".
 """
 import re
+import time
 from urllib.parse import quote, unquote
 
 from bs4 import BeautifulSoup
@@ -57,7 +58,12 @@ def parse_card(card, base_url):
 def scrape(site, known_ids=None):
     base_url = site["base_url"].rstrip("/")
     listings = {}
-    for page in range(1, MAX_PAGES + 1):
+    # the site answers 403 after a dozen pages in a row: with `max_pages` only the last edited
+    # listings are read, slowly, and nothing is taken to be removed
+    last_page = site.get("max_pages", MAX_PAGES)
+    for page in range(1, last_page + 1):
+        if page > 1 and "max_pages" in site:
+            time.sleep(4)
         html = fetch(f"{base_url}/search", params={"purpose": 1, "sortby": "EditedAt_Desc", "p": page})
         cards = BeautifulSoup(html, "html.parser").select(".divlink.rec")
         new_on_page = 0
@@ -72,5 +78,5 @@ def scrape(site, known_ids=None):
                 listings[item["source_id"]] = item
                 new_on_page += 1
         if not cards or new_on_page == 0:
-            break
-    return list(listings.values()), True
+            return list(listings.values()), True
+    return list(listings.values()), "max_pages" not in site

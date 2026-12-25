@@ -27,6 +27,8 @@ HIDDEN_STYLE = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)
 # agency contact lines ("Ναπ. Ζέρβα 2, 2ος όροφος, γρ. 6", phone numbers, postcodes)
 CONTACT_LINE = re.compile(r"\bγρ\.|τηλ|\b\d{5}\b|\b2\d{3}\s?\d{6}\b|\b69\d{8}\b|@|\[at\]|real estate,", re.I)
 
+LONG_LINE = 140
+
 # accent-free, lowercase (text is normalize()d before matching)
 ORDINALS = {"πρωτ": 1, "δευτερ": 2, "τριτ": 3, "τεταρτ": 4, "πεμπτ": 5, "εκτ": 6, "εβδομ": 7, "ογδο": 8}
 LETTERS = {"α": 1, "β": 2, "γ": 3, "δ": 4, "ε": 5, "στ": 6, "ζ": 7, "η": 8}
@@ -113,7 +115,8 @@ def page_text(html):
             continue
         el.decompose()
     lines = soup.get_text("\n", strip=True).split("\n")
-    return "\n".join(l for l in lines if not CONTACT_LINE.search(l))
+    # a long line is the description: agents end it with their phone number, so it stays
+    return "\n".join(l for l in lines if len(l) > LONG_LINE or not CONTACT_LINE.search(l))
 
 
 # the property's own map point, as agency pages embed it for their map widget:
@@ -163,6 +166,8 @@ def enrich(listings, now, log=print, max_per_site=MAX_PER_SITE):
                 html = fetch(l["url"])
             except Exception:
                 continue  # try again next run
+            if "Pardon Our Interruption" in html:
+                break  # the site doesn't want its listing pages read: leave it at that
             if needs_floor(l):
                 # the card's own text first: it can only be about this listing
                 floor, elevator = extract(f"{l.get('title', '')}\n{l.get('description', '')}")
