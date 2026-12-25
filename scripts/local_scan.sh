@@ -10,6 +10,8 @@ REPO="miltosthemelis69-code/listings-radar"
 ACCOUNT="miltosthemelis69-code"
 cd "$HOME_DIR/repo"
 echo "== $(date '+%Y-%m-%d %H:%M:%S') local scan"
+# a scan takes minutes: a lock older than 2 hours is left over from a shutdown in the middle of one
+find "$HOME_DIR/lock" -maxdepth 0 -mmin +120 -exec rmdir {} \; 2>/dev/null || true
 mkdir "$HOME_DIR/lock" 2>/dev/null || { echo "another scan is still running"; exit 0; }
 trap 'rmdir "$HOME_DIR/lock"' EXIT
 

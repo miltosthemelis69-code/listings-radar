@@ -25,6 +25,7 @@ def merge(mine, theirs, side):
     out["sites"].update({k: v for k, v in mine["sites"].items() if owns(k)})
     out["geo"] = {**theirs.get("geo", {}), **mine.get("geo", {})}
     out["mail_seen"] = (theirs if side == "local" else mine).get("mail_seen", {})  # portal emails are read on GitHub
+    out["health"] = {**theirs.get("health", {}), **{k: v for k, v in mine.get("health", {}).items() if k == side}}
     out["updated_at"] = max(mine["updated_at"], theirs["updated_at"])
     return out
 

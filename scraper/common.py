@@ -28,6 +28,12 @@ def fetch(url, **kwargs):
             time.sleep(REQUEST_DELAY)
             r = _session().get(url, timeout=30, **kwargs)
             r.raise_for_status()
+            if "charset" not in r.headers.get("content-type", "").lower():
+                # no charset sent: requests assumes Latin-1, which garbles Greek written in UTF-8
+                try:
+                    return r.content.decode("utf-8")
+                except UnicodeDecodeError:
+                    pass
             return r.text
         except requests.RequestException:
             if attempt == 1:

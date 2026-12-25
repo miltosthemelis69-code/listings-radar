@@ -33,7 +33,8 @@ def parse_card(card, base_url):
     type_part, _, size_part = title.rpartition(",")
     if not type_part:
         type_part, size_part = title, ""
-    place = clean((card.select_one(".area") or {}).get_text() if card.select_one(".area") else "")
+    place_el = card.select_one(".area, .place")  # thermaikos' newer cards say .place
+    place = clean(place_el.get_text()) if place_el else ""
     parts = [clean(p) for p in place.split(" - ") if clean(p)]
     # "Θεσσαλονίκη - Δήμος - Χαριλάου" -> city Θεσσαλονίκη, area Χαριλάου
     parts = [p for p in parts if normalize(p) != "δημος"]
@@ -48,6 +49,9 @@ def parse_card(card, base_url):
         svg = li.select_one("svg path")
         if svg and svg.get("d", "").startswith("M2 4v16"):  # lucide "bed" icon
             beds = parse_int(li.get_text())
+    specs = card.select_one(".specs")
+    if beds is None and specs and "υπνοδωμ" in normalize(specs.get_text()):
+        beds = parse_int(specs.get_text())
     img = card.select_one("img")
     image = None
     if img:

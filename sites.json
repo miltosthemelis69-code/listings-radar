@@ -18,7 +18,8 @@
     "params": {
       "sf_select_listing": 9
     },
-    "deal": "sale"
+    "deal": "sale",
+    "reread": "2026-12-26"
   },
   {
     "id": "ioanninahome",
@@ -759,35 +760,40 @@
     "name": "MESITIKI.NET",
     "adapter": "abroker",
     "base_url": "https://mesitiki.net",
-    "region": "Θεσσαλονίκη"
+    "region": "Θεσσαλονίκη",
+    "reread": "2026-12-26"
   },
   {
     "id": "thess-monopoly031",
     "name": "MONOPOLY 031",
     "adapter": "abroker",
     "base_url": "https://monopoly.com.gr",
-    "region": "Θεσσαλονίκη"
+    "region": "Θεσσαλονίκη",
+    "reread": "2026-12-26"
   },
   {
     "id": "thess-angeloglou",
     "name": "Μεσιτικό γραφείο Αγγέλογλου",
     "adapter": "abroker",
     "base_url": "https://katikia.com.gr",
-    "region": "Θεσσαλονίκη"
+    "region": "Θεσσαλονίκη",
+    "reread": "2026-12-26"
   },
   {
     "id": "thess-thermaikos",
     "name": "THERMAIKOS REAL ESTATE",
     "adapter": "abroker",
     "base_url": "https://thermaikosrealest.gr",
-    "region": "Θεσσαλονίκη"
+    "region": "Θεσσαλονίκη",
+    "reread": "2026-12-26"
   },
   {
     "id": "thess-akinito",
     "name": "ΑΚΙ-ΝΗΤΟ REAL ESTATE",
     "adapter": "abroker",
     "base_url": "https://aki-nito.gr",
-    "region": "Θεσσαλονίκη"
+    "region": "Θεσσαλονίκη",
+    "reread": "2026-12-26"
   },
   {
     "id": "thess-monopoly40",
@@ -801,7 +807,8 @@
     "name": "2310 Real Estate",
     "adapter": "realestate2310",
     "base_url": "https://2310realestate.gr",
-    "region": "Θεσσαλονίκη"
+    "region": "Θεσσαλονίκη",
+    "reread": "2026-12-26"
   },
   {
     "id": "thess-masterhouse",
@@ -824,7 +831,8 @@
     "name": "Elite Properties",
     "adapter": "abroker",
     "base_url": "https://eliteps.gr",
-    "region": "Θεσσαλονίκη"
+    "region": "Θεσσαλονίκη",
+    "reread": "2026-12-26"
   },
   {
     "id": "thess-liaggas",
@@ -907,7 +915,8 @@
       4,
       22
     ],
-    "region": "Θεσσαλονίκη"
+    "region": "Θεσσαλονίκη",
+    "reread": "2026-12-26"
   },
   {
     "id": "thess-goldenhome",
@@ -927,7 +936,8 @@
       109,
       110
     ],
-    "region": "Θεσσαλονίκη"
+    "region": "Θεσσαλονίκη",
+    "reread": "2026-12-26"
   },
   {
     "id": "thess-ktimatoependitiki",
@@ -1121,9 +1131,8 @@
   {
     "id": "thess-hellenichome",
     "name": "Hellenic Home",
-    "adapter": "realstatus_v3",
+    "adapter": "realstatus_v2",
     "base_url": "https://www.hellenic-home.gr",
-    "city": "Θεσσαλονίκη",
     "deal": "sale",
     "region": "Θεσσαλονίκη"
   },

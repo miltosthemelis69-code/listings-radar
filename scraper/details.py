@@ -21,8 +21,8 @@ from scraper.common import fetch, normalize
 UNIT_TYPES = {"Διαμέρισμα", "Studio/Γκαρσονιέρα", "Γραφείο"}
 MAX_PER_SITE = 400  # per run; a big backlog is spread over several runs
 
-NOISE_TAGS = "script, style, nav, header, footer, form, select, option, input, label, button, iframe, noscript"
-NOISE_CLASSES = re.compile(r"similar|related|nearby|recent|footer|cookie|search|navbar|breadcrumb|^hidden$|^d-none$|^sr-only$", re.I)
+NOISE_TAGS = "script, style, nav, header, footer, form, select, option, input, button, iframe, noscript"
+NOISE_CLASSES = re.compile(r"similar|related|nearby|recent|footer|cookie|(?<!back-to-)search|navbar|breadcrumb|^hidden$|^d-none$|^sr-only$", re.I)
 HIDDEN_STYLE = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)
 # agency contact lines ("Ναπ. Ζέρβα 2, 2ος όροφος, γρ. 6", phone numbers, postcodes)
 CONTACT_LINE = re.compile(r"\bγρ\.|τηλ|\b\d{5}\b|\b2\d{3}\s?\d{6}\b|\b69\d{8}\b|@|\[at\]|real estate,", re.I)
@@ -36,8 +36,14 @@ FLOOR_BEFORE = re.compile(r"(?:^|\n)\s*([^\n]{1,12})\n\s*(?:οροφος|floor)\
 FLOOR_PHRASE = re.compile(
     r"((?<![\d.,])\d{1,2}\s*(?:ος|ο|ου|ον)?|(?:πρωτ|δευτερ|τριτ|τεταρτ|πεμπτ|εκτ)\w*|(?:στ|[αβγδεζη])\s*['΄’`])\s+οροφ(?!οι|ων|ες)"
     r"|(υπερυψωμενο\s+ισογει\w*|ισογει\w*|ημιυπογει\w*|ημι[οω]ροφ\w*)")
+# English descriptions: "situated on the 3rd floor", "on the ground floor", "on the semi-first floor"
+FLOOR_ENGLISH = re.compile(r"\bon the\s+(?:(\d{1,2})(?:st|nd|rd|th)|(ground|semi-?basement|basement|semi-first|raised ground|"
+                           r"first|second|third|fourth|fifth|sixth|seventh|eighth))[\s-]+floor")
+ENGLISH = {"ground": 0, "raised ground": 0, "semi-first": 0.5, "basement": -1, "semibasement": -1, "semi-basement": -1,
+           "first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6, "seventh": 7, "eighth": 8}
 ELEVATOR_LABEL = re.compile(r"(?:ανελκυστηρ\w*|ασανσερ|elevator|lift)\s*[:\-|]?\s*\n?\s*(ναι|οχι|yes|no)?\b")
-NO_ELEVATOR = re.compile(r"(?:χωρις|δεν\s+(?:διαθετει|υπαρχει|εχει))\s+(?:\w+\s+){0,2}(?:ανελκυστ|ασανσ)")
+NO_ELEVATOR = re.compile(r"(?:χωρις|δεν\s+(?:διαθετει|υπαρχει|εχει))\s+(?:\w+\s+){0,2}(?:ανελκυστ|ασανσ)"
+                         r"|\b(?:no|without(?: an?)?|not have an?)\s+(?:elevator|lift)\b")
 
 
 def floor_value(text):
@@ -76,6 +82,10 @@ def extract(text):
             floor = floor_value(m.group(1) or m.group(2))
             if floor is not None:
                 break
+    if floor is None:
+        m = FLOOR_ENGLISH.search(t)
+        if m:
+            floor = int(m.group(1)) if m.group(1) else ENGLISH[m.group(2)]
     elevator = None
     if NO_ELEVATOR.search(t):
         elevator = False
@@ -88,6 +98,9 @@ def extract(text):
 
 def page_text(html):
     soup = BeautifulSoup(html, "html.parser")
+    for el in soup.select("label"):  # a filter's checkbox; other labels hold the listing's own features
+        if el.get("for") or el.select_one("input") or (el.parent and el.parent.find("input", recursive=False)):
+            el.decompose()
     for el in soup.select(NOISE_TAGS):
         el.decompose()
     for el in soup.find_all(style=HIDDEN_STYLE) + soup.find_all(attrs={"class": NOISE_CLASSES}) \

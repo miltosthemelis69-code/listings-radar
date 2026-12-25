@@ -15,13 +15,14 @@ from concurrent.futures import ThreadPoolExecutor
 from scraper.common import KEEP_TYPES, canonical_type, has_accents, normalize, strip_admin
 from scraper.dedupe import assign_groups
 from scraper.details import enrich as enrich_details
-from scraper.notify import matches, notify_new
-from scraper import store
+from scraper.notify import matches, notify_new, send_telegram
+from scraper import health, store
 from scraper.geo import locate
 from scraper.mailalerts import forward as forward_mail_alerts
 from scraper.zones import assign as assign_zones
 
 ROOT = Path(__file__).resolve().parent.parent
+REREAD_PER_RUN = 250
 DATA_FILE = ROOT / "data" / "listings.json"
 
 
@@ -87,6 +88,7 @@ def main():
 
     for s in sites:  # the data file keeps each agency's city instead of repeating it per listing
         db["sites"].setdefault(s["id"], {"name": s["name"], "url": s["base_url"]})["region"] = s.get("region", "Ιωάννινα")
+    all_sites = sites
     sites = [s for s in sites if not args.only or s["id"] in args.only.split(",")]
     # some agencies' hosts answer 503 to GitHub's servers but serve a home connection: those are
     # marked "local" and scanned from the owner's computer (scripts/local_scan.sh), the rest on GitHub
@@ -177,6 +179,15 @@ def main():
     assign_zones(db["listings"].values())
     locate(db, [l for l in db["listings"].values() if l.get("active")])
     scanned = {s["id"] for s in sites}  # pages of the other side's agencies are read on that side
+    # "reread": the page reader got better for this agency on that day, so listings it found no floor
+    # or elevator for before then are read once more (a part per run, to keep the run short)
+    for s in sites:
+        if s.get("reread"):
+            old = [l for l in db["listings"].values() if l["site"] == s["id"] and l.get("active")
+                   and (l.get("floor") is None or l.get("elevator") is None)
+                   and (l.get("details_checked") or s["reread"])[:10] < s["reread"]]
+            for l in old[:REREAD_PER_RUN]:
+                l["details_checked"] = None
     enrich_details([l for l in db["listings"].values() if l["site"] in scanned], now)
     groups = assign_groups(list(db["listings"].values()))
     print(f"{sum(len(g) for g in groups.values())} active listings = {len(groups)} unique properties "
@@ -203,6 +214,11 @@ def main():
         print(f"alerts sent: {sent}")
         # Spitogatos / xe.gr alert emails cover the agencies we can't scan
         print(f"portal email alerts sent: {forward_mail_alerts(db, preferences)}")
+        if not args.only:
+            fresh, over = health.check(db, sites, all_sites, "local" if args.local else "github", now)
+            print(f"scanner check: {len(fresh)} new problems, {len(over)} solved")
+            if fresh or over:
+                send_telegram(health.message(fresh, over))
         store.save(DATA_FILE, db)
 
 
