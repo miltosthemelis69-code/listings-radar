@@ -129,7 +129,8 @@ def main():
             items, complete = jobs[site["id"]].result()
             # a blocked/broken page can look like "everything was removed"; don't trust a sudden collapse
             # ("allow_empty": the agency's own site really has nothing listed any more)
-            if complete and prev_active >= 10 and len(items) < prev_active * 0.5 and not site.get("allow_empty"):
+            if complete and not site.get("allow_empty") and (
+                    prev_active >= 10 and len(items) < prev_active * 0.5 or prev_active >= 3 and not items):
                 raise RuntimeError(f"only {len(items)} listings vs {prev_active} last time, skipping update")
         except Exception as e:
             print(f"[{site['id']}] FAILED: {e}")
