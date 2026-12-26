@@ -1,7 +1,7 @@
 """Adapter for goldenhome.gr (Golden Home, a Greece-wide network; Yii2 site).
 
-Sales are server-rendered at /property/pwlisi?params=/<area slug>&sort=-CreateTime&page=N
-(30 article.property-card per page, newest first; "Εμφανίζονται 1-30 από 877").
+Sales are server-rendered at /property/pwlisi/<area slug>?page=N (30 article.property-card
+per page; "Εμφανίζονται 1-30 από 877"). robots.txt rules out the ?params= and ?sort= variants.
 The network has no per-store listing page, so `area_params` in the config limits the
 scan to the area of the Thessaloniki store (default "/perioxi-thessaloniki-center",
 the site's own "ΘΕΣΣΑΛΟΝΙΚΗ - ΚΕΝΤΡΟ" area). Cards give the id, title
@@ -57,8 +57,7 @@ def scrape(site, known_ids=None):
     area_params = site.get("area_params", "/perioxi-thessaloniki-center")
     listings, complete = {}, True
     for page in range(1, MAX_PAGES + 1):
-        html = fetch(f"{base_url}/property/pwlisi",
-                     params={"params": area_params, "sort": "-CreateTime", "page": page, "per-page": 30})
+        html = fetch(f"{base_url}/property/pwlisi{area_params}", params={"page": page} if page > 1 else None)
         cards = BeautifulSoup(html, "html.parser").select("article.property-card[data-key]")
         new_on_page = 0
         for card in cards:

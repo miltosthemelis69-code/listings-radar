@@ -221,6 +221,24 @@
     "reread": "2026-12-26"
   },
   {
+    "id": "synergazomenoi",
+    "name": "Συνεργαζόμενοι Μεσίτες",
+    "adapter": "gethouse",
+    "base_url": "https://www.synergazomenoi-mesites.gr",
+    "list_path": "pwliseis",
+    "params": {
+      "location": 102
+    },
+    "deal": "sale"
+  },
+  {
+    "id": "goldenhome-ioannina",
+    "name": "Golden Home Ιωάννινα",
+    "adapter": "goldenhome",
+    "base_url": "https://goldenhome.gr",
+    "area_params": "/perioxi-ioannina"
+  },
+  {
     "id": "thess-abitazione",
     "name": "Abitazione Real Estate",
     "adapter": "realstatus_v2",
