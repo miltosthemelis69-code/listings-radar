@@ -18,7 +18,7 @@ from datetime import datetime, timedelta
 from scraper.details import UNIT_TYPES
 
 FAILING_HOURS = 48
-OTHER_SIDE_HOURS = {"github": 24, "local": 72}  # how long that side may be quiet (the computer can be off for a weekend)
+OTHER_SIDE_HOURS = {"github": 24, "local": 7 * 24}  # how long that side may be quiet (the computer can be off for days)
 MIN_LISTINGS = 10
 DROP = 0.35       # a field's share of listings may fall this much
 RECENT_DAYS = 21

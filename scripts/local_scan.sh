@@ -1,14 +1,29 @@
 #!/bin/zsh
 # Scan the agencies that refuse GitHub's servers ("local": true in sites.json) from this computer
 # and save the results to the repo's data branch, next to what GitHub's hourly run saves.
-# Installed by launchd (~/Library/LaunchAgents/gr.listings-radar.local-scan.plist) to run hourly
-# from its own copy of the repo in ~/.listings-radar/repo. Telegram secrets, if alerts should be
+# launchd (~/Library/LaunchAgents/gr.listings-radar.local-scan.plist) starts it every minute with
+# --if-due, from its own copy of the repo in ~/.listings-radar/repo; it scans when the last scan is
+# EVERY old, or right after the computer was started or opened (unless one ran in the last SETTLE). Telegram secrets, if alerts should be
 # sent from here, go in ~/.listings-radar/secrets.env (TELEGRAM_BOT_TOKEN=…, TELEGRAM_CHAT_ID=…).
 set -e
 HOME_DIR="$HOME/.listings-radar"
 REPO="miltosthemelis69-code/listings-radar"
 ACCOUNT="miltosthemelis69-code"
+EVERY=7200
+SETTLE=1800
+if [ "$1" = "--if-due" ]; then
+  shift
+  now=$(date +%s)
+  last=$(cat "$HOME_DIR/last_scan" 2>/dev/null || echo 0)
+  woke=$(sysctl -n kern.waketime | sed -E 's/.*sec = ([0-9]+),.*/\1/')
+  booted=$(sysctl -n kern.boottime | sed -E 's/[^0-9]*sec = ([0-9]+),.*/\1/')
+  [ "$booted" -gt "$woke" ] && woke=$booted
+  age=$((now - last))
+  [ $age -ge $EVERY ] || { [ "$woke" -gt "$last" ] && [ $age -ge $SETTLE ]; } || exit 0
+  curl -s -m 8 -o /dev/null https://github.com || exit 0  # no internet yet: try again in a minute
+fi
 cd "$HOME_DIR/repo"
+date +%s > "$HOME_DIR/last_scan"
 echo "== $(date '+%Y-%m-%d %H:%M:%S') local scan"
 # a scan takes minutes: a lock older than 2 hours is left over from a shutdown in the middle of one
 find "$HOME_DIR/lock" -maxdepth 0 -mmin +120 -exec rmdir {} \; 2>/dev/null || true
